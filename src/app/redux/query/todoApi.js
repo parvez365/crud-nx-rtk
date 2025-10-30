@@ -10,14 +10,6 @@ export const todoApi = createApi({
       query: () => "todos",
       providesTags: ["Todo"],
     }),
-    getTodosByStatus: builder.query({
-      query: (status) => `todos?status=${status}`,
-      providesTags: ["Todo"],
-    }),
-    getTodosBySearch: builder.query({
-      query: (search) => `todos?search=${search}`,
-      providesTags: ["Todo"],
-    }),
     addTodo: builder.mutation({
       query: (addData) => ({
         url: "todos",
@@ -57,8 +49,6 @@ export const todoApi = createApi({
 
 export const {
   useGetAllTodosQuery,
-  useGetTodosByStatusQuery,
-  useGetTodosBySearchQuery,
   useAddTodoMutation,
   useEditTodoMutation,
   useDeleteTodoMutation,
